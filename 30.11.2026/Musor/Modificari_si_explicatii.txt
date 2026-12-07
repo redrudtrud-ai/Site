@@ -1,0 +1,365 @@
+=====================================================================
+ SITE: MUZEUL DE ISTORIE MILITARĂ – MODIFICĂRI ȘI EXPLICAȚII
+ Lucrarea de laborator nr. 14 – Optimizare Web
+=====================================================================
+
+Folderul final al site-ului: site_final
+  site_final/
+    index.html, pagina2.html, pagina3.html, pagina4.html, pagina5.html
+    style.css
+    foto/  T-34.jpg, T-34-640.jpg, fundal.jpg
+
+---------------------------------------------------------------------
+PARTEA 1. LISTA MODIFICĂRILOR, ÎN ORDINEA ÎN CARE AU FOST FĂCUTE
+---------------------------------------------------------------------
+
+ETAPA A – Fișierul inițial (2-3.html)
+  1. Am corectat structura HTML: avea două <body>, un <div> pus în
+     afara lui, <b> în <title> și caractere ">" rătăcite în titluri.
+  2. Am mutat stilurile din atributul style="..." într-un fișier
+     separat, style.css.
+  3. Am adăugat <meta name="viewport"> (fără el, telefonul afișa
+     pagina micșorată).
+  4. Textul lung despre T-34-85 l-am împărțit în liste.
+  5. Am transformat listele ordonate (I, II, III... cu sub-liste 1-4)
+     în liste corect imbricate (<ol> în <li>).
+
+ETAPA B – Pagini noi, același stil (liste, titluri, card alb)
+  6. Am creat 4 pagini noi: pagina2 (Săli de expoziție), pagina3
+     (Tehnică militară, cu tabel), pagina4 (Cronologie),
+     pagina5 (Vizitare).
+  7. Am adăugat un meniu de navigare identic pe toate paginile și
+     butoane "înapoi / înainte" (paginație) la sfârșit.
+
+ETAPA C – Optimizarea din lucrarea de laborator (cele 7 direcții)
+  8. Structură semantică: <header>, <nav>, <main>, <section>,
+     <footer>. Numărul de <div> a scăzut de la 11 la 1.
+  9. CSS reorganizat în 4 blocuri: reset, variabile, stiluri de bază
+     Mobile-First, @media (min-width).
+ 10. Meniul: coloană pe mobil, rând pe ecran mare (flexbox).
+ 11. Imagini: srcset, sizes, lazy loading, decoding async.
+ 12. Fundalul mutat într-un @media (min-width: 768px).
+ 13. Text limitat la 70 de caractere pe rând, unități în rem.
+ 14. Tranziții la hover și link "Sari la conținut".
+ 15. Am completat Fișa de raportare din documentul Word
+     (Lucrarea_de_laborator_nr_14_completata.docx).
+
+ETAPA D – Fotografiile 
+ 16. T-34.jpg: pus în foto/T-34.jpg și folosit în index.html și
+     pagina3.html în locul imaginii de pe Wikimedia.
+ 17. Creată varianta mică foto/T-34-640.jpg (640 px, 64 KB față de
+     296 KB la original).
+ 18. Adăugate atributele width="1280" height="960" pe imagine.
+ 19. Calea imaginii din /foto/T-34.jpg schimbată în foto/T-34.jpg
+     (fără "/" la început, ca să meargă și local).
+ 20. 112.jpg (Casa Centrală a Armatei): pus în foto/fundal.jpg
+     (117 KB) și setat ca fundal al paginilor în style.css.
+
+---------------------------------------------------------------------
+PARTEA 2. EXPLICAȚIA CODULUI HTML
+---------------------------------------------------------------------
+
+<!DOCTYPE html>
+  Spune browserului că documentul este HTML5. Fără el, browserul
+  intră în "quirks mode" și poate afișa pagina diferit.
+
+<html lang="ro">
+  Atributul lang declară limba paginii. Ajută cititoarele de ecran
+  (pronunție corectă), traducerea automată și motoarele de căutare.
+
+<head>
+  Conține informații despre pagină, care nu se văd direct.
+
+<meta charset="utf-8">
+  Codificarea caracterelor. Fără ea, literele ă, â, î, ș, ț pot
+  apărea ca simboluri ciudate.
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  Cea mai importantă linie pentru telefoane.
+  - width=device-width: lățimea paginii = lățimea reală a ecranului.
+  - initial-scale=1.0: pagina începe la zoom 100%.
+  Fără ea, telefonul se preface că are un ecran de ~980 px și
+  micșorează totul.
+
+<title>
+  Titlul din tab-ul browserului și din rezultatele Google.
+
+<link rel="stylesheet" href="style.css">
+  Leagă pagina de fișierul CSS. rel="stylesheet" = tipul legăturii,
+  href = calea către fișier.
+
+<body>
+  Tot ce se vede în pagină.
+
+<a class="skip" href="#continut">Sari la conținut</a>
+  Link de accesibilitate. E ascuns în afara ecranului și apare când
+  utilizatorul apasă Tab. href="#continut" duce direct la elementul
+  cu id="continut" (<main>), ocolind meniul. Util pentru tastatură și
+  cititoare de ecran.
+
+<header class="site-header">
+  Antetul paginii: numele muzeului și meniul. class="site-header"
+  este numele cu care îl stilizăm în CSS.
+
+<p class="brand">
+  Numele site-ului din antet.
+
+<nav aria-label="Meniu principal">
+  Element semantic pentru navigare. aria-label dă navigării un nume
+  pentru cititoarele de ecran (pe pagină sunt două <nav>: meniul și
+  paginația, deci trebuie diferențiate).
+
+<a href="pagina2.html" aria-current="page">
+  Legătură către altă pagină. aria-current="page" marchează pagina
+  pe care ești acum; CSS-ul o colorează diferit
+  (a[aria-current="page"]) și cititoarele de ecran o anunță ca
+  "pagina curentă".
+
+<main id="continut">
+  Conținutul principal, unic pe pagină. id="continut" este ținta
+  linkului "Sari la conținut".
+
+<h1> ... <h2>
+  Titluri. h1 = titlul paginii (unul singur), h2 = titluri de secțiune.
+  Ordinea contează pentru SEO și accesibilitate.
+
+<section>
+  Grupează o parte tematică, de obicei cu un h2 în ea.
+
+<p>, <ul>, <ol>, <li>
+  Paragraf, listă neordonată (buline), listă ordonată (numere),
+  element de listă. O listă în altă listă se pune în interiorul unui
+  <li>.
+  <ol type="I"> = numerotare cu cifre romane.
+
+<strong>
+  Text important (bold cu sens semantic, nu doar vizual).
+
+<details> și <summary>
+  Secțiune care se deschide/închide la apăsare, fără JavaScript.
+  <summary> este titlul care se apasă; atributul "open" o lasă
+  deschisă de la început.
+
+<table>, <thead>, <tbody>, <tr>, <th>, <td>
+  Tabel. thead = antet, tbody = corp, tr = rând, th = celulă de
+  antet, td = celulă de date.
+
+<div class="scroll">
+  Singurul <div> rămas. Înconjoară tabelul și permite derularea
+  orizontală a tabelului pe telefon, fără ca pagina să se întindă.
+
+<figure> și <figcaption>
+  Imagine cu legendă. Legenda e legată semantic de imagine.
+
+<footer class="site-footer">
+  Subsolul paginii. Conține paginația și mențiunea laboratorului.
+
+<nav class="pager" aria-label="Pagini">
+  Butoanele "← Pagina 2" / "Pagina 4 →".
+
+---------------------------------------------------------------------
+PARTEA 3. ATRIBUTELE IMAGINII <img> (rând cu rând)
+---------------------------------------------------------------------
+
+<img src="foto/T-34.jpg"
+     srcset="foto/T-34-640.jpg 640w, foto/T-34.jpg 1280w"
+     sizes="(max-width:768px) 92vw, 800px"
+     width="1280" height="960"
+     alt="Tancul sovietic T-34"
+     loading="lazy" decoding="async">
+
+src
+  Imaginea implicită (varianta mare, 1280 px). Folosită dacă browserul
+  nu înțelege srcset. Calea e relativă: "foto/..." = din folderul
+  foto, de lângă pagină.
+
+srcset
+  Lista variantelor disponibile. "640w" înseamnă că poza are 640 px
+  lățime, "1280w" că are 1280 px. Browserul alege singur varianta
+  potrivită, în funcție de ecran și de sizes.
+
+sizes
+  Spune browserului cât de lată va fi imaginea pe pagină:
+  - (max-width:768px) 92vw = pe ecrane până la 768 px, imaginea
+    ocupă 92% din lățimea ecranului (vw = % din lățimea ferestrei);
+  - 800px = pe ecrane mai mari, imaginea are cel mult 800 px.
+  Pe un telefon de 360 px, imaginea are ~330 px, deci se alege
+  varianta de 640 px (și pe ecrane Retina). Rezultat: 64 KB în loc
+  de 296 KB.
+
+width="1280" height="960"
+  Dimensiunile reale ale pozei. Browserul rezervă locul pentru
+  imagine înainte de încărcare, deci textul nu "sare" (CLS, layout
+  shift). CSS-ul (max-width:100%; height:auto) o face apoi
+  responsive, păstrând proporțiile.
+
+alt
+  Descriere text a imaginii. Folosită de cititoarele de ecran, afișată
+  dacă imaginea nu se încarcă și citită de Google.
+
+loading="lazy"
+  Imaginea se încarcă doar când utilizatorul se apropie de ea la
+  derulare. Economisește trafic la încărcarea paginii.
+
+decoding="async"
+  Browserul decodează imaginea fără să blocheze afișarea restului
+  paginii.
+
+---------------------------------------------------------------------
+PARTEA 4. EXPLICAȚIA FIȘIERULUI style.css
+---------------------------------------------------------------------
+
+(a) RESET ȘI BOX-SIZING
+  *,*::before,*::after{box-sizing:border-box}
+    Lățimea unui element include padding-ul și bordura. Fără asta,
+    un element de width:100% cu padding iese în afara ecranului.
+  html{-webkit-text-size-adjust:100%}
+    Împiedică iPhone-ul să mărească textul singur când se rotește.
+  body,h1,h2,p,ul,ol,figure{margin:0}
+    Anulează marginile implicite ale browserului, ca să le controlezi
+    tu.
+  img{display:block; max-width:100%; height:auto}
+    Imaginea nu depășește niciodată containerul (max-width) și își
+    păstrează proporțiile (height:auto). display:block elimină
+    spațiul mic de sub imagine.
+
+(b) VARIABILE CSS (:root)
+  Valori definite o dată și folosite oriunde cu var(--nume).
+  --verde, --verde-deschis, --verde-hover, --zebra: culorile
+  site-ului. --text, --alb, --linie: culori de bază.
+  --font: fontul. --spatiu, --raza: distanțe și rotunjiri.
+  --tranzitie: durata animațiilor (.3s ease).
+  Avantaj: schimbi culoarea verde într-un singur loc și se schimbă
+  pe tot site-ul.
+
+(c) STILURI DE BAZĂ – MOBILE-FIRST
+  Mobile-First = scrii mai întâi stilurile pentru telefon, apoi le
+  adaugi pentru ecrane mari cu @media (min-width). Telefonul nu
+  încarcă reguli de care nu are nevoie.
+
+  body
+    font-family / color / line-height:1.6 (spațiu între rânduri,
+    1.6 e recomandat pentru citire) / font-size:1rem (dimensiunea de
+    bază a browserului, 16px) / background: alb / min-height:100vh
+    (cel puțin înălțimea ecranului) / padding: spațiu în jurul
+    conținutului.
+
+  .skip
+    position:absolute; left:-999px; ascunde linkul în afara ecranului.
+  .skip:focus
+    Când primește focus (tasta Tab), apare în colțul stânga-sus.
+
+  .site-header, .site-header nav
+    display:flex = aranjare flexibilă. flex-direction:column =
+    elementele unul sub altul (pe mobil). gap = spațiul dintre ele.
+
+  Butoanele din meniu (.site-header nav a, .pager a)
+    display:flex; align-items:center; justify-content:center =
+    textul centrat în buton, pe verticală și orizontală.
+    min-height:44px = dimensiunea minimă recomandată pentru butoane
+    apăsate cu degetul.
+    padding, border-radius = spațiu interior și colțuri rotunjite.
+    text-decoration:none = fără subliniere.
+    transition = schimbarea culorii se face lin, în 0.3 secunde.
+
+  :hover și :focus-visible
+    :hover = când mouse-ul e deasupra. :focus-visible = când butonul
+    e selectat cu tastatura (apare contur). Ambele schimbă fundalul.
+
+  [aria-current="page"]
+    Pagina curentă: fundal verde închis, text alb.
+
+  h1, h2
+    Dimensiuni în rem; h2 are linie verde dedesubt (border-bottom).
+
+  main p, main ul, main ol { max-width:70ch }
+    ch = lățimea unui caracter "0". 70ch = aprox. 70 de caractere pe
+    rând, lungimea ideală pentru lectură. Pe ecran mare textul nu se
+    mai întinde pe toată lățimea.
+
+  ul, ol {padding-left:1.4rem}
+    Spațiul din stânga listelor, unde stau bulinele/numerele.
+
+  figure img, figcaption
+    Imaginea centrată cu colțuri rotunjite; legenda centrată, text
+    mai mic.
+
+  .scroll {overflow-x:auto}
+    Dacă tabelul e mai lat decât ecranul, apare derulare orizontală
+    doar în jurul lui. table{min-width:26rem} îl împiedică să se
+    strângă prea mult.
+
+  table / th / td
+    border-collapse:collapse = borduri unite. th: fundal verde, text
+    alb. tr:nth-child(even) td = fiecare al doilea rând colorat
+    ("zebra") pentru citire ușoară.
+
+  details, summary
+    Fundal deschis, colțuri rotunjite; cursor:pointer = mânuța
+    mouse-ului pe titlu.
+
+  .pager
+    flex-wrap:wrap = butoanele coboară pe rândul următor dacă nu
+    încap. justify-content:space-between = unul la stânga, altul la
+    dreapta.
+
+  .site-footer
+    Linie deasupra (border-top), text mic, centrat.
+
+  @media (prefers-reduced-motion:reduce)
+    Dacă utilizatorul a dezactivat animațiile în sistem, tranzițiile
+    se opresc (transition:none).
+
+(d) @MEDIA – ECRANE MEDII ȘI MARI
+  @media (min-width:768px)  = se aplică de la 768 px în sus
+  (tablete, laptopuri):
+    html: fundal = fotografia foto/fundal.jpg; center/cover = centrată
+      și acoperă tot ecranul; fixed = rămâne pe loc la derulare;
+      no-repeat = nu se repetă. #2b3a2b = culoare de rezervă dacă
+      imaginea nu se încarcă.
+    body: devine "cardul" alb (max-width:60rem, centrat cu
+      margin:auto, padding mare, colțuri rotunjite, umbră box-shadow).
+    .site-header: flex-direction:row = numele și meniul pe același
+      rând; justify-content:space-between = unul stânga, unul dreapta.
+    nav: pe rând, cu justify-content:space-around.
+    h1 și h2: mai mari.
+  @media (min-width:1100px) = ecrane mari: cardul crește la 64rem.
+
+  Observație: fundalul e pus doar de la 768 px. Pe telefon cardul alb
+  acoperă ecranul, deci poza nu s-ar vedea și nu se descarcă (0 KB).
+
+UNITĂȚI DE MĂSURĂ FOLOSITE
+  rem = relativ la dimensiunea fontului de bază (16px). Se adaptează
+        dacă utilizatorul își mărește textul.
+  ch  = lățimea unui caracter (pentru lungimea rândului).
+  vw  = 1% din lățimea ferestrei.
+  vh  = 1% din înălțimea ferestrei.
+  %   = procent din containerul părinte.
+  px  = pixeli fixi; folosiți doar la borduri, umbre și dimensiuni
+        minime ale butoanelor (44px).
+
+---------------------------------------------------------------------
+PARTEA 5. MĂSURĂTORI REALE ȘI LIMITE
+---------------------------------------------------------------------
+
+Măsurate (versiunea încărcată de tine, înainte -> după):
+  style.css:                 1,9 KB -> 3,3 KB
+  HTML (5 pagini):           10,8 KB -> 12,9 KB
+  <div>:                     11 -> 1
+  elemente semantice:        0 -> 27
+  variabile CSS utilizate:   0 -> 24
+  valori în px în CSS:       34 -> 10
+  @media:                    2 (max-width) -> 4 (min-width)
+  imagine T-34 pe telefon:   296 KB -> 64 KB (aprox. -78%)
+  fundal:                    125 KB, doar la >= 768 px; 0 KB pe mobil
+
+Nemăsurat, de completat de tine:
+  - scorurile Lighthouse (Performance, Accessibility, SEO);
+  - capturile de ecran la 360, 768 și 1366 px;
+  - numele și grupa în raport.
+
+Notă: codul (CSS și HTML) a crescut ca dimensiune, deoarece scopul a
+fost structura și lizibilitatea. Câștigul de viteză vine din imagini.
+Paginile au fost generate și verificate ca text; deschide-le în
+browser (și în DevTools, modul telefon) înainte de predare.
+=====================================================================
