@@ -1,0 +1,57 @@
+/* (a) Reset & box-sizing */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:#2b3a2b}
+body,h1,h2,p,ul,ol,figure{margin:0}
+img{display:block;max-width:100%;height:auto}
+
+/* (b) Variabile */
+:root{
+ --verde:#2f4a2a; --verde-deschis:#eef1ea; --verde-hover:#d5e0cc; --zebra:#f4f6f1;
+ --text:#222; --alb:#fff; --linie:#bbb;
+ --font:Arial,Helvetica,sans-serif;
+ --spatiu:1rem; --raza:.75rem; --tranzitie:.3s ease;
+}
+
+/* (c) Stiluri de bază – Mobile-First */
+body{font-family:var(--font);color:var(--text);line-height:1.6;font-size:1rem;
+ background:var(--alb);min-height:100vh;padding:var(--spatiu)}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:var(--spatiu);top:var(--spatiu);background:var(--alb);padding:.5rem;z-index:10}
+.site-header{display:flex;flex-direction:column;gap:.75rem;margin-bottom:1.5rem}
+.brand{font-weight:bold;font-size:1.1rem;color:var(--verde);text-align:center}
+.site-header nav{display:flex;flex-direction:column;gap:.5rem}
+.site-header nav a,.pager a{display:flex;align-items:center;justify-content:center;min-height:44px;
+ padding:.5rem 1rem;border-radius:.5rem;font-weight:bold;color:var(--verde);text-decoration:none;
+ transition:background var(--tranzitie),color var(--tranzitie)}
+.site-header nav a{background:var(--verde-deschis)}
+.site-header nav a:hover,.site-header nav a:focus-visible,.pager a:hover,.pager a:focus-visible{background:var(--verde-hover);outline:2px solid var(--verde)}
+.site-header nav a[aria-current="page"]{background:var(--verde);color:var(--alb)}
+h1{font-size:1.6rem;line-height:1.2;text-align:center;margin-bottom:1rem}
+h2{font-size:1.25rem;border-bottom:2px solid var(--verde);padding-bottom:.25rem;margin:2rem 0 .75rem}
+main p,main ul,main ol{max-width:70ch;margin-bottom:.75rem}
+ul,ol{padding-left:1.4rem}
+li{margin:.3rem 0}
+figure img{margin:1.25rem auto;border-radius:.5rem}
+figcaption{font-size:.95rem;text-align:center;max-width:70ch;margin:0 auto}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:26rem}
+th,td{border:1px solid var(--linie);padding:.5rem .6rem;text-align:left}
+th{background:var(--verde);color:var(--alb)}
+tr:nth-child(even) td{background:var(--zebra)}
+details{margin:.6rem 0;padding:.5rem .75rem;background:var(--zebra);border-radius:.5rem;max-width:70ch}
+summary{cursor:pointer;font-weight:bold;min-height:2rem}
+.pager{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.75rem;margin-top:2rem}
+.pager a{justify-content:flex-start;padding-left:0;padding-right:0}
+.site-footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--linie);font-size:.9rem;text-align:center}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* (d) @media – ecrane medii și mari */
+@media (min-width:768px){
+ html{background:#2b3a2b url('foto/fundal.jpg') center/cover fixed no-repeat}
+ body{max-width:60rem;margin:2.5rem auto;padding:2.5rem;border-radius:var(--raza);box-shadow:0 4px 15px rgba(0,0,0,.3);min-height:0}
+ .site-header{flex-direction:row;align-items:center;justify-content:space-between}
+ .site-header nav{flex-direction:row;flex-wrap:wrap;justify-content:space-around;gap:.5rem}
+ h1{font-size:2.2rem}
+ h2{font-size:1.5rem}
+}
+@media (min-width:1100px){body{max-width:64rem}}
